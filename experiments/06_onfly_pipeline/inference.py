@@ -10,15 +10,15 @@ import matplotlib.pyplot as plt
 
 # IMPORTA tu build_robust_model desde autoencoder.py
 # Asegúrate de que autoencoder.py esté en el mismo folder o en PYTHONPATH
-from Resnet import build_robust_model
+from Resnet_skip import build_resunet_7_14_28
 
 # --- Ajustes básicos ---
-MODEL_WEIGHTS = r"C:\\Proyectos\\Prueba-red\\final.weights.h5"
-MODEL_FULL = r"C:\\Proyectos\\Prueba-red\\final_model.keras"
-INPUT_PATH = r"C:\\Proyectos\\Prueba-red\\inputg.png"
-OUTPUT_PATH = r"C:\\Proyectos\\Prueba-red\\outputg.png"
+MODEL_WEIGHTS = r"C:\Proyectos\Red_experimental\red\primera\best.weights.h5"
+# MODEL_FULL = r"C:\\Proyectos\\Prueba-red\\final_model.keras"
+INPUT_PATH = r"C:\Proyectos\Red_experimental\red\primera\train_46270.png"
+OUTPUT_PATH = r"C:\Proyectos\Red_experimental\red\primera\out_46270.png"
 ASSUME_JPS_RANGE_0_1 = True
-TARGET_SIZE = (160, 160)
+TARGET_SIZE = (224, 224)
 
 def print_versions():
     import sys
@@ -47,7 +47,7 @@ def load_model_prefer_weights():
     print_versions()
 
     # 1) reconstruir arquitectura y cargar pesos si existen
-    model = build_robust_model((160, 160, 1))
+    model = build_resunet_7_14_28((224, 224, 1))
     if os.path.exists(MODEL_WEIGHTS):
         try:
             model.load_weights(MODEL_WEIGHTS)
@@ -57,24 +57,10 @@ def load_model_prefer_weights():
             print("Error al cargar pesos:", e)
             traceback.print_exc()
 
-    # 2) fallback: intentar cargar el modelo entero (puede fallar por marshal)
-    if os.path.exists(MODEL_FULL):
-        try:
-            print("Intentando tf.keras.models.load_model con unsafe deserialization...")
-            tf.keras.config.enable_unsafe_deserialization()
-            m = tf.keras.models.load_model(MODEL_FULL, compile=False)
-            print("Modelo completo cargado desde:", MODEL_FULL)
-            return m
-        except Exception as e:
-            print("load_model completo falló con excepción:")
-            traceback.print_exc()
-            # inspeccion rápido del .keras
-            try_list_keras_zip(MODEL_FULL)
-
     raise RuntimeError("No pude cargar el modelo ni los pesos. Revisa rutas y archivos.")
 
 
-def preprocess_image_from_file(path, target_size=(160,160), assume_range_0_1=True):
+def preprocess_image_from_file(path, target_size=(224,224), assume_range_0_1=True):
     im = Image.open(path).convert("L")
     if target_size is not None:
         im = im.resize((target_size[1], target_size[0]), resample=Image.BILINEAR)

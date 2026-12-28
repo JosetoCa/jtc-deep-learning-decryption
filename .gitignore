@@ -1,19 +1,46 @@
-# Carpeta de datos
-data_jps_singlekey/
-data_jps_singleobj/
-data_jps_jtcgeneral/
-# Imágenes o resultados
+# Python bytecode y cachés
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Entornos virtuales y versión local (incluyendo anidados)
+.venv/
+**/.venv/
+venv/
+env/
+.python-version
+
+# Datasets pesados, TFRecords, arreglos binarios y checkpoints (~19 GB locales)
+*.tfrecord
+*.h5
+*.keras
+*.npy
+*.npz
 *.png
 *.jpg
 *.jpeg
-*.h5
-*.keras
+*.tif
+*.tiff
+*.ttf
+*.otf
+*.exe
+*.zip
+data/
+data_jps_*/
+**/data_jps_*/
+**/checkpoints/
+**/meta.json
+Fuentes/
 
-# Ignorar carpetas de Python
-__pycache__/
-*.pyc
-*.pyo
-*.pyd
-data_jps_jtcgeneral/
-__pycache__/
-.venv/
+# Carpetas locales externas, duplicados anidados y pruebas descartadas
+Encrypta/
+experiments/03_llave_unica_160/Llave_unica500/
+experiments/05_jtc_general/Otra prueba fallida/
+
+# Editores y sistema operativo
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,5 +1,17 @@
-numpy
-scipy
-matplotlib
-tensorflow
-tqdm
+# Dependencias principales (Deep Learning y procesamiento científico)
+tensorflow>=2.15
+numpy>=1.26
+scipy>=1.11
+matplotlib>=3.8
+Pillow>=10.0
+tqdm>=4.66
+
+# Generadores de patrones sintéticos (QR y fuentes tipográficas)
+qrcode>=7.4
+fontTools>=4.50
+
+# Librería óptica CPU (propagación y objetos de entrada)
+funciones @ git+https://github.com/JosetoCa/fourier-optics-cpu.git
+
+# Opcional (solo en scripts que descargan datasets vía TFDS):
+# tensorflow-datasets>=4.9
